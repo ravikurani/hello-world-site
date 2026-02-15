@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Hello World</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      background: linear-gradient(135deg, #0f0c29, #302b63, #24243e);
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      overflow: hidden;
+      cursor: crosshair;
+    }
+
+    h1 {
+      font-size: 5rem;
+      color: #fff;
+      text-shadow: 0 0 20px rgba(255, 255, 255, 0.3);
+      user-select: none;
+      z-index: 1;
+    }
+
+    p {
+      color: rgba(255, 255, 255, 0.6);
+      margin-top: 1rem;
+      font-size: 1.2rem;
+      z-index: 1;
+    }
+
+    .sparkle {
+      position: fixed;
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      pointer-events: none;
+      animation: fade 1s ease-out forwards;
+    }
+
+    @keyframes fade {
+      0% {
+        transform: scale(1);
+        opacity: 1;
+      }
+      100% {
+        transform: scale(0);
+        opacity: 0;
+      }
+    }
+  </style>
+</head>
+<body>
+  <h1>Hello World!</h1>
+  <p>Click or move your mouse to make sparkles</p>
+
+  <script>
+    const colors = ['#ff6b6b', '#feca57', '#48dbfb', '#ff9ff3', '#54a0ff', '#5f27cd', '#01a3a4', '#f368e0'];
+
+    function createSparkle(x, y) {
+      const sparkle = document.createElement('div');
+      sparkle.classList.add('sparkle');
+      sparkle.style.left = (x - 5) + 'px';
+      sparkle.style.top = (y - 5) + 'px';
+      sparkle.style.background = colors[Math.floor(Math.random() * colors.length)];
+      sparkle.style.boxShadow = '0 0 6px ' + sparkle.style.background;
+      document.body.appendChild(sparkle);
+      setTimeout(() => sparkle.remove(), 1000);
+    }
+
+    document.addEventListener('mousemove', (e) => {
+      createSparkle(e.clientX, e.clientY);
+    });
+
+    document.addEventListener('click', (e) => {
+      for (let i = 0; i < 15; i++) {
+        setTimeout(() => {
+          const offsetX = e.clientX + (Math.random() - 0.5) * 80;
+          const offsetY = e.clientY + (Math.random() - 0.5) * 80;
+          createSparkle(offsetX, offsetY);
+        }, i * 30);
+      }
+    });
+  </script>
+</body>
+</html>

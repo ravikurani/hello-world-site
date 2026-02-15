@@ -1,0 +1,12 @@
+{
+  "name": "hello-world-site",
+  "version": "1.0.0",
+  "description": "A simple Hello World website with sparkle effects",
+  "main": "index.html",
+  "scripts": {
+    "start": "open index.html"
+  },
+  "keywords": ["hello-world", "html"],
+  "author": "",
+  "license": "MIT"
+}
